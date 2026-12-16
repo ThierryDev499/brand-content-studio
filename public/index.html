@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta
+      name="description"
+      content="A brand-aware content workspace with cited company knowledge, human review and editorial planning. Fictional demonstration."
+    />
+    <title>Brand Content Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to workspace</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a class="wordmark" href="./" aria-label="Brand Content Studio home"
+          ><span class="brand-symbol" aria-hidden="true">b<span>·</span></span
+          ><span>brand content<span class="wordmark-sub">STUDIO</span></span></a
+        >
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="studio" type="button">
+            <span class="nav-icon" aria-hidden="true">◈</span>Content
+            studio<span class="nav-dot"></span>
+          </button>
+          <button class="nav-item" data-view="brands" type="button">
+            <span class="nav-icon" aria-hidden="true">◧</span>Brand kit
+          </button>
+          <button class="nav-item" data-view="knowledge" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span>Company knowledge
+          </button>
+          <button class="nav-item" data-view="library" type="button">
+            <span class="nav-icon" aria-hidden="true">▦</span>Content
+            library<span class="nav-count" id="library-count">0</span>
+          </button>
+          <button class="nav-item" data-view="plan" type="button">
+            <span class="nav-icon" aria-hidden="true">□</span>Editorial
+            plan<span class="nav-count" id="plan-count">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="small-orbit" aria-hidden="true">✦</span
+          ><strong>Your brand, consistently.</strong>
+          <p>Company context, channel-ready drafts and a human in control.</p>
+          <span class="subtle-line"></span
+          ><span class="mini-status"><i></i>Manual publishing workflow</span>
+        </div>
+        <div class="sidebar-footer">
+          <span class="avatar">TA</span
+          ><span>Thierry Azevedo<small>Portfolio workspace</small></span
+          ><span class="footer-ellipsis" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main id="main" tabindex="-1">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Workspace</span><span aria-hidden="true">/</span
+            ><strong id="view-breadcrumb">Content studio</strong>
+          </div>
+          <div class="topbar-right">
+            <span class="mode-pill" id="transport-label"
+              ><i></i>Loading workspace</span
+            ><span class="fictional-label">Fictional demo</span
+            ><button
+              class="icon-button"
+              id="help-button"
+              aria-label="About this workspace"
+              type="button"
+            >
+              ?
+            </button>
+          </div>
+        </header>
+        <div class="workspace-content">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">MAKE IT FEEL LIKE YOUR BRAND</div>
+              <h1 id="page-title">
+                Content studio<span class="heading-dot">.</span>
+              </h1>
+              <p id="page-subtitle">
+                Turn your company knowledge into content worth sharing.
+              </p>
+            </div>
+            <div class="heading-actions">
+              <button
+                class="button secondary"
+                id="edit-brand-button"
+                type="button"
+              >
+                <span aria-hidden="true">◧</span>Edit brand kit</button
+              ><button
+                class="button secondary"
+                id="export-pack-button"
+                type="button"
+                disabled
+              >
+                <span aria-hidden="true">↓</span>Export reviewed pack
+              </button>
+            </div>
+          </div>
+
+          <section
+            id="view-studio"
+            class="view-panel"
+            aria-label="Content studio"
+          >
+            <div class="brand-context-bar">
+              <div class="brand-switcher">
+                <span class="brand-avatar" id="active-brand-mark">L</span
+                ><label for="brand-select"
+                  ><span>CREATING FOR</span
+                  ><select
+                    id="brand-select"
+                    aria-label="Active company brand"
+                  ></select
+                ></label>
+              </div>
+              <div class="brand-context-tags">
+                <span class="context-tag" id="brand-tone-tag">Brand voice</span
+                ><span class="context-tag" id="document-count"
+                  >Company sources</span
+                >
+                <div
+                  class="palette-dots"
+                  id="active-palette"
+                  aria-label="Brand color palette"
+                ></div>
+              </div>
+              <span class="saved-state" id="save-state"
+                ><i></i>Changes saved locally</span
+              >
+            </div>
+            <div class="studio-grid">
+              <section class="panel brief-panel" aria-labelledby="brief-title">
+                <div class="panel-top">
+                  <span class="step-number">01</span>
+                  <h2 id="brief-title">The creative brief</h2>
+                  <span class="mini-label">START HERE</span>
+                </div>
+                <form id="brief-form">
+                  <label class="field-label" for="campaign-name"
+                    >Campaign name</label
+                  ><input
+                    id="campaign-name"
+                    name="campaign"
+                    value="A little space to create"
+                    maxlength="120"
+                    required
+                  /><label class="field-label" for="campaign-brief"
+                    >What would you like to share?</label
+                  ><textarea
+                    id="campaign-brief"
+                    name="brief"
+                    rows="6"
+                    maxlength="4000"
+                    required
+                  >
+Introduce our creative workshops to small teams looking for a thoughtful, hands-on experience. Keep it welcoming and invite people to discover the next session.</textarea>
+                  <div class="field-help">
+                    Use your company's facts. Sources will stay attached to
+                    every draft.
+                  </div>
+                  <label class="field-label" for="campaign-goal"
+                    >Content goal</label
+                  ><select id="campaign-goal">
+                    <option value="awareness">Build awareness</option>
+                    <option value="engagement">Start a conversation</option>
+                    <option value="conversion">Invite an action</option>
+                    <option value="education">Share useful knowledge</option>
+                  </select>
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label" for="content-language"
+                        >Content language</label
+                      ><select id="content-language">
+                        <option value="pt-BR">Português · Brasil</option>
+                        <option value="en">English</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="generation-mode"
+                        >Drafting mode</label
+                      ><select id="generation-mode">
+                        <option value="template">Template demo</option>
+                        <option value="live" disabled>
+                          Live AI · not configured
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                  <fieldset class="channel-fieldset">
+                    <legend class="field-label">Create for</legend>
+                    <div class="channel-checkboxes">
+                      <label
+                        ><input
+                          type="checkbox"
+                          name="channel"
+                          value="instagram"
+                          checked
+                        /><span
+                          class="channel-glyph instagram"
+                          aria-hidden="true"
+                          >◎</span
+                        >Instagram</label
+                      ><label
+                        ><input
+                          type="checkbox"
+                          name="channel"
+                          value="facebook"
+                          checked
+                        /><span
+                          class="channel-glyph facebook"
+                          aria-hidden="true"
+                          >f</span
+                        >Facebook</label
+                      ><label
+                        ><input
+                          type="checkbox"
+                          name="channel"
+                          value="whatsapp"
+                          checked
+                        /><span
+                          class="channel-glyph whatsapp"
+                          aria-hidden="true"
+                          >◉</span
+                        >WhatsApp</label
+                      ><label
+                        ><input
+                          type="checkbox"
+                          name="channel"
+                          value="linkedin"
+                          checked
+                        /><span
+                          class="channel-glyph linkedin"
+                          aria-hidden="true"
+                          >in</span
+                        >LinkedIn</label
+                      >
+                    </div>
+                  </fieldset>
+                  <button
+                    class="button primary generate-button"
+                    id="generate-button"
+                    type="submit"
+                  >
+                    <span aria-hidden="true">✦</span>Generate content pack<span
+                      class="button-arrow"
+                      aria-hidden="true"
+                      >→</span
+                    >
+                  </button>
+                  <div class="honest-mode-note" id="generation-note">
+                    Template demo uses your brand and retrieved sources. No
+                    model or social account is called.
+                  </div>
+                </form>
+              </section>
+
+              <section
+                class="panel preview-panel"
+                aria-labelledby="preview-title"
+              >
+                <div class="panel-top">
+                  <span class="step-number">02</span>
+                  <h2 id="preview-title">Make it yours</h2>
+                  <span class="mini-label" id="pack-label">BRAND PREVIEW</span>
+                </div>
+                <div
+                  class="channel-tabs"
+                  id="channel-tabs"
+                  role="tablist"
+                  aria-label="Channel preview"
+                ></div>
+                <div class="visual-stage">
+                  <div class="preview-topline">
+                    <span id="visual-context">LUMA STUDIO · BRAND VISUAL</span
+                    ><span class="preview-format" id="visual-format"
+                      >Editorial asset</span
+                    >
+                  </div>
+                  <div class="visual-canvas" id="visual-canvas">
+                    <div class="canvas-loading">
+                      <span class="preview-star" aria-hidden="true">✦</span
+                      ><strong>A brand with a point of view.</strong
+                      ><span>Your visual preview is loading.</span>
+                    </div>
+                  </div>
+                  <div class="preview-bottomline">
+                    <span class="tiny-square" aria-hidden="true"></span
+                    ><span id="visual-caption"
+                      >Designed around your company identity</span
+                    ><span class="draft-status" id="post-status">Preview</span>
+                  </div>
+                </div>
+                <div class="visual-actions">
+                  <button
+                    class="text-button"
+                    id="download-svg-button"
+                    type="button"
+                    disabled
+                  >
+                    <span aria-hidden="true">↓</span>SVG master</button
+                  ><button
+                    class="text-button"
+                    id="download-png-button"
+                    type="button"
+                    disabled
+                  >
+                    <span aria-hidden="true">↓</span>PNG visual</button
+                  ><span class="asset-note"
+                    >Assets for your manual publishing workflow</span
+                  >
+                </div>
+              </section>
+
+              <section class="panel copy-panel" aria-labelledby="copy-title">
+                <div class="panel-top">
+                  <span class="step-number">03</span>
+                  <h2 id="copy-title">Review & refine</h2>
+                  <button
+                    class="small-icon-button"
+                    id="copy-caption-button"
+                    type="button"
+                    aria-label="Copy caption"
+                    disabled
+                  >
+                    ⧉
+                  </button>
+                </div>
+                <div class="copy-heading">
+                  <label class="field-label" for="caption-editor">Caption</label
+                  ><span class="caption-count" id="caption-count"
+                    >0 characters</span
+                  >
+                </div>
+                <textarea
+                  class="caption-editor"
+                  id="caption-editor"
+                  rows="9"
+                  aria-describedby="caption-help"
+                  placeholder="Generate a pack to edit a channel-specific caption."
+                  disabled
+                ></textarea>
+                <div class="caption-foot">
+                  <span id="caption-help">Your voice. Your final say.</span
+                  ><button
+                    class="text-button"
+                    id="save-caption-button"
+                    type="button"
+                    disabled
+                  >
+                    Save edits
+                  </button>
+                </div>
+                <div class="divider"></div>
+                <div class="section-mini-heading">
+                  <h3>Brand checks</h3>
+                  <span class="mini-label">REVIEW ASSIST</span>
+                </div>
+                <ul class="quality-checks" id="quality-checks">
+                  <li class="empty-line">Checks appear after generation.</li>
+                </ul>
+                <div class="divider"></div>
+                <div class="section-mini-heading">
+                  <h3>Grounded in your company</h3>
+                  <span class="source-number" id="source-number">0</span>
+                </div>
+                <div class="source-list" id="source-list">
+                  <p class="empty-note">
+                    Retrieved passages will appear here, linked to the company
+                    documents.
+                  </p>
+                </div>
+                <div class="review-controls">
+                  <label class="review-confirmation"
+                    ><input
+                      id="review-confirmation"
+                      type="checkbox"
+                      disabled
+                    /><span
+                      >I reviewed this exact caption, visual and sources.</span
+                    ></label
+                  ><button
+                    class="button approve-button"
+                    id="approve-post-button"
+                    type="button"
+                    disabled
+                  >
+                    <span aria-hidden="true">✓</span>Approve this post
+                  </button>
+                  <div class="plan-control">
+                    <label class="sr-only" for="plan-date"
+                      >Planning date and time</label
+                    ><input
+                      id="plan-date"
+                      type="datetime-local"
+                      aria-label="Planning date and time"
+                    /><button
+                      class="button secondary"
+                      id="plan-post-button"
+                      type="button"
+                      disabled
+                    >
+                      Add to plan
+                    </button>
+                  </div>
+                  <p class="planning-note">
+                    Planning only. Nothing is posted automatically.
+                  </p>
+                </div>
+              </section>
+            </div>
+            <div class="studio-footer">
+              <span
+                ><i></i
+                ><strong>Identity → knowledge → draft → review.</strong> A
+                consistent brand starts with a clear process.</span
+              ><button
+                class="text-button"
+                id="view-knowledge-button"
+                type="button"
+              >
+                Manage company sources<span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+
+          <section
+            id="view-brands"
+            class="view-panel"
+            aria-label="Brand kit"
+            hidden
+          >
+            <div class="view-toolbar">
+              <p>
+                Keep your company identity in one place. Brand changes require
+                content to be reviewed again.
+              </p>
+              <button
+                class="button primary"
+                id="brand-settings-button"
+                type="button"
+              >
+                Edit active brand
+              </button>
+            </div>
+            <div id="brand-cards" class="brand-cards"></div>
+          </section>
+          <section
+            id="view-knowledge"
+            class="view-panel"
+            aria-label="Company knowledge"
+            hidden
+          >
+            <div class="knowledge-layout">
+              <section class="panel knowledge-upload">
+                <div class="panel-top">
+                  <span class="step-number">+</span>
+                  <h2>Add company knowledge</h2>
+                </div>
+                <form id="document-form">
+                  <label class="field-label" for="document-title"
+                    >Document title</label
+                  ><input
+                    id="document-title"
+                    maxlength="160"
+                    placeholder="Products, services or brand story"
+                    required
+                  /><label class="field-label" for="document-file"
+                    >Import a text document</label
+                  ><input
+                    id="document-file"
+                    class="file-input"
+                    type="file"
+                    accept=".txt,.md,text/plain,text/markdown"
+                  />
+                  <div class="field-help">
+                    TXT or Markdown. File content stays in this workspace.
+                  </div>
+                  <label class="field-label" for="document-body"
+                    >Or paste your company information</label
+                  ><textarea
+                    id="document-body"
+                    rows="12"
+                    maxlength="30000"
+                    placeholder="Add factual company information the content should be based on..."
+                    required
+                  ></textarea
+                  ><button
+                    class="button primary"
+                    type="submit"
+                    id="add-document-button"
+                  >
+                    Add knowledge document
+                  </button>
+                </form>
+              </section>
+              <section>
+                <div class="collection-heading">
+                  <h2>Your company sources</h2>
+                  <span class="pill" id="knowledge-brand-label"
+                    >Active brand only</span
+                  >
+                </div>
+                <div class="document-list" id="document-list"></div>
+              </section>
+            </div>
+          </section>
+          <section
+            id="view-library"
+            class="view-panel"
+            aria-label="Content library"
+            hidden
+          >
+            <div class="view-toolbar">
+              <p>
+                Every content pack stays connected to its brand, brief and
+                supporting evidence.
+              </p>
+              <button
+                class="button primary"
+                id="new-campaign-button"
+                type="button"
+              >
+                Create a content pack
+              </button>
+            </div>
+            <div class="library-grid" id="library-grid"></div>
+          </section>
+          <section
+            id="view-plan"
+            class="view-panel"
+            aria-label="Editorial plan"
+            hidden
+          >
+            <div class="plan-banner">
+              <span class="plan-banner-icon" aria-hidden="true">□</span>
+              <div>
+                <strong>A thoughtful plan, a human publisher.</strong>
+                <p>
+                  Organize approved content by date. This queue does not connect
+                  social accounts or publish posts.
+                </p>
+              </div>
+              <span class="pill">Planning only</span>
+            </div>
+            <div id="editorial-list" class="editorial-list"></div>
+          </section>
+
+          <div class="loading-state" id="workspace-loading" role="status">
+            <span class="loading-orbit"></span>
+            <p>Preparing your brand workspace…</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="brand-dialog" class="brand-dialog">
+      <form id="brand-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">THE FOUNDATION</span>
+            <h2>Your brand kit</h2>
+          </div>
+          <button
+            class="icon-button dialog-close"
+            type="button"
+            data-close-dialog="brand-dialog"
+            aria-label="Close brand editor"
+          >
+            ×
+          </button>
+        </div>
+        <p class="dialog-intro">
+          The details that make every piece feel like it came from you.
+        </p>
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="brand-name">Company name</label
+            ><input id="brand-name" maxlength="100" required />
+          </div>
+          <div>
+            <label class="field-label" for="brand-website">Website</label
+            ><input
+              id="brand-website"
+              type="url"
+              maxlength="300"
+              placeholder="https://example.com"
+            />
+          </div>
+        </div>
+        <label class="field-label" for="brand-tone">Brand voice</label
+        ><input
+          id="brand-tone"
+          maxlength="300"
+          placeholder="Warm, thoughtful and confident"
+          required
+        /><label class="field-label" for="brand-audience"
+          >Who are you speaking to?</label
+        ><textarea
+          id="brand-audience"
+          rows="3"
+          maxlength="1000"
+          required
+        ></textarea
+        ><label class="field-label" for="brand-cta"
+          >Default call to action</label
+        ><input
+          id="brand-cta"
+          maxlength="300"
+          placeholder="Discover our next workshop"
+          required
+        />
+        <fieldset class="palette-fieldset">
+          <legend class="field-label">Brand palette</legend>
+          <div class="color-fields">
+            <label
+              ><input id="brand-primary" type="color" value="#8067c4" /><span
+                >Primary</span
+              ><span class="color-code" id="primary-code">#8067C4</span></label
+            ><label
+              ><input id="brand-secondary" type="color" value="#e9dcca" /><span
+                >Secondary</span
+              ><span class="color-code" id="secondary-code"
+                >#E9DCCA</span
+              ></label
+            ><label
+              ><input id="brand-background" type="color" value="#f6f1e9" /><span
+                >Background</span
+              ><span class="color-code" id="background-code"
+                >#F6F1E9</span
+              ></label
+            ><label
+              ><input id="brand-text" type="color" value="#29252d" /><span
+                >Text</span
+              ><span class="color-code" id="text-code">#29252D</span></label
+            >
+          </div>
+        </fieldset>
+        <div class="dialog-footer">
+          <p>Saving changes clears approval for content using this brand.</p>
+          <button class="button primary" id="save-brand-button" type="submit">
+            Save brand kit
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="source-dialog" class="source-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow" id="source-dialog-eyebrow"
+            >COMPANY KNOWLEDGE</span
+          >
+          <h2 id="source-dialog-title">Source document</h2>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="source-dialog"
+          aria-label="Close source document"
+        >
+          ×
+        </button>
+      </div>
+      <p class="source-document-meta" id="source-dialog-meta"></p>
+      <pre id="source-dialog-body" class="source-document-body"></pre>
+    </dialog>
+    <dialog id="help-dialog" class="help-dialog">
+      <div class="dialog-heading">
+        <h2>A workspace with context.</h2>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="help-dialog"
+          aria-label="Close workspace information"
+        >
+          ×
+        </button>
+      </div>
+      <p>
+        Build a company identity, add factual source documents and create
+        channel-specific content with traceable evidence.
+      </p>
+      <p>
+        <strong>Template demo</strong> uses deterministic templates and real
+        retrieval. It does not call a language model. Optional live AI is
+        available only when the server explicitly enables and configures it.
+      </p>
+      <p>
+        Approve the exact caption, visual and sources before planning or
+        exporting. SVG and PNG are manual publishing assets; each social
+        platform has its own upload requirements. No social account is connected
+        and no post is published automatically.
+      </p>
+      <p>
+        All seeded company information is fictional. Browser demonstrations save
+        changes on this device.
+      </p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
