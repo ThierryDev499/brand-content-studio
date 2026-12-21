@@ -297,6 +297,14 @@ function demoPosts(brand, brief, sources) {
     facts = chosen.map((c) => c.sentence).join(" "),
     citations = [...new Set(chosen.map((c) => c.source.id))];
   const topic = brief.topic.replace(/[\r\n]/g, " ").slice(0, 105);
+  const hashtag = Array.from(
+    brand.name
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\p{L}\p{N}]/gu, ""),
+  )
+    .slice(0, 40)
+    .join("");
   const hooks = en
     ? {
         instagram: "A closer look at what matters.",
@@ -321,15 +329,7 @@ function demoPosts(brand, brief, sources) {
           : `Olá! ${facts}`
         : facts,
     cta: brand.cta,
-    hashtags:
-      channel === "whatsapp"
-        ? []
-        : [
-            `#${brand.name
-              .normalize("NFKD")
-              .replace(/[\u0300-\u036f]/g, "")
-              .replace(/[^\p{L}\p{N}]/gu, "")}`,
-          ],
+    hashtags: channel === "whatsapp" || !hashtag ? [] : [`#${hashtag}`],
     altText: en
       ? `${brand.name} creative about ${topic}. Text-led layout in the brand palette.`
       : `Peça da ${brand.name} sobre ${topic}. Composição tipográfica com a paleta da marca.`,

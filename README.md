@@ -30,6 +30,8 @@ Open **http://127.0.0.1:4191**. The default preview needs no account or provider
 
 The starter brands and business documents are fictional. Uploaded company information stays in the selected workspace; it is sent to a model only when the operator explicitly enables live generation.
 
+Template mode derives an optional hashtag from the company name. Its token is limited to 40 Unicode letters or digits to meet the studio's existing validation rule; names with no usable letters or digits produce no hashtag. The full brand name remains in the brand kit and artwork. Manually edited and live-generated hashtags still go through the same validation.
+
 ## Template preview and optional live generation
 
 | Capability | Public / local template preview | Optional live backend |
