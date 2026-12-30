@@ -228,9 +228,11 @@ export function validatePost(brand, post, sources) {
     )
   )
     errors.push("Every post needs valid evidence from this brand.");
-  const cited = sources.filter(
-      (s) => post.citations?.includes(s.id) && s.brandId === brand.id,
-    ),
+  const cited = Array.isArray(post.citations)
+      ? sources.filter(
+          (s) => post.citations.includes(s.id) && s.brandId === brand.id,
+        )
+      : [],
     supported = new Set(cited.flatMap((s) => numericTokens(s.text)));
   const unsupported = [
     ...new Set(numericTokens(allText).filter((n) => !supported.has(n))),

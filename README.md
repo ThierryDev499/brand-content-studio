@@ -99,6 +99,8 @@ npm start
 
 Only enable live mode when you intend to make model requests. Provider usage can incur charges. The project does not create credentials or reuse saved account sessions during setup.
 
+Live responses are checked against brand and source evidence before a campaign is stored. Malformed citation collections return an explicit validation error; they do not replace existing campaigns or approvals, and the application does not substitute template output for a failed live response.
+
 ## Verification
 
 ```sh
@@ -106,7 +108,7 @@ npm run check
 npm run agent:build -- --skip-sandbox-prewarm
 ```
 
-The checks exercise brand separation, retrieval, copy and visual validation, approval revisions, planning/export gates, persistence and local API boundaries with synthetic data. Model adapters are tested through fixtures so automated checks do not require paid inference.
+The checks exercise brand separation, retrieval, copy and visual validation, approval revisions, planning/export gates, persistence and local API boundaries with synthetic data. Malformed citation collections are tested as validation failures, including preservation of existing review state and stored campaigns. Model adapters are tested through fixtures so automated checks do not require paid inference.
 
 The initial release passes 23 automated tests. Browser checks cover creating a brand, adding knowledge, generating and editing four variants, opening sources, approving content, planning and downloading JSON, PNG and JPEG. The mobile layout was checked at a 390-pixel viewport. Eve compilation and its runtime tool inventory were checked without running model inference.
 
